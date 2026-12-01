@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>《鹈鹕测试》Offline Audio Renderer</title>
+  </head>
+  <body>
+    <script type="module">
+      import { renderSoundtrackWav } from '/audio/engine.js';
+
+      window.__RENDER_AUDIO__ = async (sampleRate = 48000) => {
+        const res = await renderSoundtrackWav(sampleRate);
+        const bytes = new Uint8Array(res.wav);
+        // Transfer in chunks via base64 to keep Puppeteer serialization fast & safe
+        const CHUNK = 0x8000;
+        const parts = [];
+        for (let i = 0; i < bytes.length; i += CHUNK) {
+          parts.push(String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK)));
+        }
+        return {
+          base64: btoa(parts.join('')),
+          duration: res.duration,
+          sampleRate: res.sampleRate,
+          peakDb: res.peakDb,
+          rmsDb: res.rmsDb,
+        };
+      };
+    </script>
+  </body>
+</html>

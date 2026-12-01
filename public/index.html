@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>《鹈鹕测试》— 4K 预览播放器</title>
+    <link rel="stylesheet" href="/player.css" />
+  </head>
+  <body>
+    <main class="player-shell" aria-label="《鹈鹕测试》动画播放器">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="《鹈鹕测试》画布"></canvas>
+        <div id="status-pill" class="status-pill" aria-live="polite">初始化渲染引擎…</div>
+      </div>
+
+      <footer class="control-bar" aria-label="播放控制条">
+        <div class="controls-left">
+          <button id="btn-play" class="btn-primary" type="button" aria-label="播放或暂停">
+            ▶ 播放
+          </button>
+          <button id="btn-mute" class="btn-primary" type="button" aria-label="开启或静音配乐" style="min-width: 72px;">
+            🔊 声音
+          </button>
+          <span id="timecode" class="timecode" aria-label="当前时间">00:00.00 / 02:17.00</span>
+        </div>
+
+        <div class="scrubber-wrap">
+          <label for="scrubber" class="visually-hidden">播放进度</label>
+          <input
+            type="range"
+            id="scrubber"
+            min="0"
+            max="137"
+            step="0.01"
+            value="0"
+            aria-valuetext="00:00.00"
+          />
+        </div>
+
+        <div class="controls-right">
+          <span id="era-label" class="era-label">Intro · 开场</span>
+
+          <label for="scene-jump" class="visually-hidden">跳转版块</label>
+          <select id="scene-jump" class="control-select" title="跳转至指定版块"></select>
+
+          <label for="res-select" class="visually-hidden">预览分辨率</label>
+          <select id="res-select" class="control-select" title="渲染分辨率">
+            <option value="1">1080p 实时</option>
+            <option value="2">4K 原生 (3840×2160)</option>
+          </select>
+        </div>
+      </footer>
+    </main>
+
+    <script src="/vendor/p5.min.js"></script>
+    <script src="/vendor/p5.brush.js"></script>
+    <script type="module" src="/src/main/player.js"></script>
+  </body>
+</html>
