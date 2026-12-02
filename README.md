@@ -2,7 +2,7 @@
 
 ![cover](docs/cover.jpg)
 
-▶ **Bilibili 4K 60fps 成片观看**：[https://www.bilibili.com/video/BV13r1BzZEAK](https://www.bilibili.com/video/BV13r1BzZEAK)
+▶ **Bilibili 4K 60fps 成片观看**：[https://www.bilibili.com/video/BV1FD1rzJEVe](https://www.bilibili.com/video/BV1FD1rzJEVe)
 
 > 一支 **2:17（137.0 秒，120 BPM，4K 3840×2160 @ 60fps）** 的全代码程序生成艺术史动画短片。
 > 一只鹈鹕骑着自行车，沿一条贯穿全片的道路，依次穿过 **20 个不同时代、地域与艺术风格** 的画框，每过一道画框便逐寸变换画风；全片画面由 `p5.js + p5.brush` 与 Canvas 2D 纯函数 `renderAt(t)` 绘制，配乐与音效全部由同源 Web Audio 引擎程序合成，**零外部图片、视频或音频素材**。

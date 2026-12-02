@@ -188,7 +188,8 @@ try {
     );
 
     // =========================================================================
-    // COVER B: 2-Way Art vs Code Split (Full Van Gogh Starry Night vs Full SVG IDE!)
+    // COVER B (v2 Safe-Zone): 2-Way Art vs Code Split with badges pulled inward
+    // away from Bilibili home-feed corner overlays (top/bottom corners kept clear!)
     // =========================================================================
     const cB = document.createElement('canvas');
     cB.width = 1920;
@@ -201,11 +202,11 @@ try {
     gB.drawImage(pCode, 18, 155, 950, 825, 960, 0, 960, 1080);
 
     // Top soft cinema vignette
-    const topB = gB.createLinearGradient(0, 0, 0, 160);
-    topB.addColorStop(0, 'rgba(6, 9, 16, 0.72)');
+    const topB = gB.createLinearGradient(0, 0, 0, 190);
+    topB.addColorStop(0, 'rgba(6, 9, 16, 0.78)');
     topB.addColorStop(1, 'rgba(6, 9, 16, 0)');
     gB.fillStyle = topB;
-    gB.fillRect(0, 0, 1920, 160);
+    gB.fillRect(0, 0, 1920, 190);
 
     // Luminous glowing cyan-white portal seam
     gB.save();
@@ -215,21 +216,46 @@ try {
     gB.fillRect(954, 0, 12, 1080);
     gB.restore();
 
-    const gradB = gB.createLinearGradient(0, 725, 0, 1080);
+    const gradB = gB.createLinearGradient(0, 680, 0, 1080);
     gradB.addColorStop(0, 'rgba(6, 9, 16, 0)');
-    gradB.addColorStop(0.5, 'rgba(6, 9, 16, 0.80)');
+    gradB.addColorStop(0.45, 'rgba(6, 9, 16, 0.80)');
     gradB.addColorStop(1, 'rgba(6, 9, 16, 0.96)');
     gB.fillStyle = gradB;
-    gB.fillRect(0, 725, 1920, 355);
+    gB.fillRect(0, 680, 1920, 400);
 
-    drawBadge(gB, 38, 30, '4K 60FPS · 全代码生成', '#f59e0b', '#140c02');
-    drawBadge(gB, 1480, 30, '20大艺术时代', '#0ea5e9', '#ffffff');
+    // Center-inward safe-zone badges flanking the glowing center divider (zero corner overlap on Bilibili home feed!)
+    function drawCenteredBadge(ctx, cx, y, text, bg, fg) {
+      ctx.save();
+      ctx.font = '900 40px "PingFang SC", "Hiragino Sans GB", sans-serif';
+      const w = ctx.measureText(text).width + 52;
+      const h = 68;
+      const x = cx - w * 0.5;
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 16);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, y + h * 0.5 + 1);
+      ctx.restore();
+    }
 
+    drawCenteredBadge(gB, 565, 58, '4K · 纯代码0素材', '#f59e0b', '#140c02');
+    drawCenteredBadge(gB, 1355, 58, '20种艺术史 · 开源', '#0ea5e9', '#ffffff');
+
+    // Lift bottom text cleanly above Bilibili's bottom play-count / duration (02:17) overlay strip!
     drawStrokeText(
       gB,
       '人类自古就爱画鹈鹕骑车',
       960,
-      888,
+      835,
       '900 128px "PingFang SC", "Hiragino Sans GB", sans-serif',
       '#ffffff',
       '#0b1020',
@@ -237,9 +263,9 @@ try {
     );
     drawStrokeText(
       gB,
-      '—— 早在自行车被发明之前 ｜ 0素材纯代码 + WebAudio配乐',
+      '—— 早在自行车被发明之前 ｜ 5万行纯代码 + WebAudio配乐',
       960,
-      1006,
+      948,
       '700 42px "PingFang SC", "Hiragino Sans GB", sans-serif',
       '#ffe071',
       '#0b0d12',
